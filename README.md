@@ -42,7 +42,7 @@ with whichever you pick.
 version, whether or not each one changed — the release notes say which did. A version whose changelog names
 only `TappWidgets` still carries new `Tapp` and `TappLiveActivities` binaries, built from unchanged source.
 
-**React Native, Cordova, Unity and Flutter hosts add the same libraries.** `TappBridge` ships inside `Tapp`,
+**React Native, Unity and Flutter hosts add the same libraries.** `TappBridge` ships inside `Tapp`,
 so the whole JSON facade is present in every build; a call belonging to a framework you did not add answers
 `{"ok":false,"code":"surfaceNotLinked"}` rather than failing to resolve a selector.
 
@@ -118,7 +118,7 @@ ContentView()
 ```
 
 **In the widget extension** — a native widget extension target, on every platform, including React
-Native, Cordova, Unity and Flutter:
+Native, Unity and Flutter:
 
 ```swift
 import WidgetKit
@@ -372,7 +372,7 @@ string, and the wording may change in any release.
 | `pictureInPictureVideoUnavailable` | The URL is not playable. |
 | `pictureInPictureStartFailed` | No active window scene, a start already in flight, the video never started playing, or the start was abandoned: the user returned to the app, or the presentation was stopped or failed, before it finished. `message` carries the reason. |
 
-Across the bridge (React Native, Unity, Flutter, Cordova) three more codes exist that a native host never
+Across the bridge (React Native, Unity, Flutter) three more codes exist that a native host never
 sees: `invalidRequest` (the request JSON did not decode, or missed a field), `unexpected` (a failure the
 bridge was not taught; `message` carries the detail) and `surfaceNotLinked` (a call into a module this build
 does not link).
@@ -417,7 +417,7 @@ names the failure as well as describing it.
 | `TappTokenValidation` | What `validateToken` returns: `isValid`, and `prize` / `userID` when there are any. |
 | `TappError` | Every throwing call's error. Branch on `code`. |
 
-## React Native, Cordova, Unity and Flutter
+## React Native, Unity and Flutter
 
 The wrappers are thin bindings over this binary, each in its own repository and pinned to a native version.
 Every app-side call above is available to them through `TappBridge`, which ships inside `Tapp` — a flat facade taking and returning
@@ -488,10 +488,13 @@ answers must account for what it collects.**
 | Other Data Types | Yes | No | Analytics |
 | Performance Data | Yes | No | App Functionality |
 | Other Diagnostic Data | Yes | No | App Functionality |
+| Crash Data | Yes | No | App Functionality |
 
 Performance Data and Other Diagnostic Data are new in 2.2.0. They cover diagnostics Tapp can switch on for
 an install — the memory a render used, a closed set of failure codes, the device model and the OS, app and
 SDK versions — and never carry anything your app authors, a user id or a token.
+
+New in 2.7.0: diagnostics about the SDK's own code, to help us keep it reliable.
 
 It declares no tracking and no tracking domains: no advertising identifier, no device or session
 fingerprint, no location. There is no tracking API for your app to call, so nothing your app authors can

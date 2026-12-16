@@ -8,6 +8,50 @@ One version covers all three frameworks — `Tapp`, `TappLiveActivities`, `TappW
 rebuilds all three. A version's section names, under its own heading, each framework that changed; a framework
 with no heading in a section shipped in that version rebuilt from unchanged source.
 
+## [2.7.0] — 2026-12-16
+
+Improvements to taps on widgets and Live Activities, to how a Live Activity shows its design, to how the SDK keeps Tapp
+up to date with your app's Live Activities, to the space Live Activity templates take and to keeping the previous
+user's content cleared, and diagnostics about the SDK's own code. No API changed.
+
+### Tapp
+
+#### Added
+
+- **The SDK sends Tapp diagnostics about its own code, so we can keep improving its reliability.**
+
+#### Improved
+
+- **`TappBridge.handleURL(json:)` answers `{"ok":true,"value":{"handled":true}}` for a Live Activity's URL whenever
+  `TappLiveActivities` is linked.**
+
+### TappWidgets
+
+#### Improved
+
+- **A widget responds to a tap right away, whenever it is tapped.**
+- **After `Tapp.logout()`, or `Tapp.setUserID(_:)` with a different user, the previous user's widget content
+  stays cleared.**
+
+### TappLiveActivities
+
+#### Improved
+
+- **The SDK keeps Live Activity templates in less space in your App Group.**
+- **A tap on a Live Activity is recorded once, even when its URL reaches `Tapp.handleURL(_:)` before you configure the
+  SDK at launch.**
+- **A Live Activity's design is centred in the expanded Dynamic Island.**
+- **A Live Activity shows its minimal design in the Dynamic Island whenever iOS 27 limits the island's width.**
+- **Each time your app returns to the foreground, the SDK brings Tapp up to date with your app's Live Activity push
+  tokens and with the Live Activities that ended.**
+- **The SDK keeps each Live Activity push token, and each report that a Live Activity ended, until Tapp has received
+  it.**
+- **The SDK's report that a Live Activity ended names the campaign it belongs to.**
+- **After `Tapp.logout()`, or `Tapp.setUserID(_:)` with a different user, the previous user's Live Activity content
+  stays cleared.**
+- **A Live Activity shows its design, with its images, as soon as your app has downloaded them.**
+- **The SDK brings Tapp up to date as soon as the user turns Live Activities on or off for your app.**
+
 ## [2.6.1] — 2026-11-22
 
 A widget or Live Activity looks exactly as it was designed in the back office when the device's language reads right
