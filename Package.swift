@@ -28,18 +28,18 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "Tapp",
-            url: "https://github.com/tappgo/tapp-ios/releases/download/v2.6.1/Tapp-2.6.1.xcframework.zip",
-            checksum: "deed568de98b0f670adc6fd611a6ec40c4d624ffbc11227703a31b0eea835c3e"
+            url: "https://github.com/tappgo/tapp-ios/releases/download/v2.7.0/Tapp-2.7.0.xcframework.zip",
+            checksum: "429c255b2480d09acf692a398a01d8d9d01635656085246c6f8cfbaf904cd7c7"
         ),
         .binaryTarget(
             name: "TappLiveActivities",
-            url: "https://github.com/tappgo/tapp-ios/releases/download/v2.6.1/TappLiveActivities-2.6.1.xcframework.zip",
-            checksum: "af5f2832954759ec86e11ce966362ff7b5b02c2544af0d880d51246e9857b3c8"
+            url: "https://github.com/tappgo/tapp-ios/releases/download/v2.7.0/TappLiveActivities-2.7.0.xcframework.zip",
+            checksum: "82d6cb4e9eaa86f73ff85eef4cb78e8ec6d38110c39b973d074a9f531ab5f603"
         ),
         .binaryTarget(
             name: "TappWidgets",
-            url: "https://github.com/tappgo/tapp-ios/releases/download/v2.6.1/TappWidgets-2.6.1.xcframework.zip",
-            checksum: "ff896d2e3614b8b02488b39a9018453cd9cdc79a14307f158526bd06414ced6c"
+            url: "https://github.com/tappgo/tapp-ios/releases/download/v2.7.0/TappWidgets-2.7.0.xcframework.zip",
+            checksum: "225fae250f1f768e0ca528951c6a49a5136dad2858879e9368c0a42133584323"
         ),
     ]
 )
