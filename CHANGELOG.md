@@ -8,6 +8,30 @@ One version covers all three frameworks — `Tapp`, `TappLiveActivities`, `TappW
 rebuilds all three. A version's section names, under its own heading, each framework that changed; a framework
 with no heading in a section shipped in that version rebuilt from unchanged source.
 
+## [2.8.0] — 2026-12-22
+
+Your app can show a layer of a widget's Layer Switcher. Your code does not need to change.
+
+### Tapp
+
+#### Added
+
+- **`TappBridge.showWidgetLayer(json:)` is `TappWidgets.showLayer` for wrappers.**
+
+### TappWidgets
+
+#### Added
+
+- **`TappWidgets.showLayer(widgetID:entryID:layerID:)` shows one layer of a widget's Layer Switcher.**
+
+#### Improved
+
+- **Several countdowns on one widget screen each end on time.**
+
+### What to change
+
+- **Build your app with Xcode 26 or later.**
+
 ## [2.7.0] — 2026-12-16
 
 Improvements to taps on widgets and Live Activities, to how a Live Activity shows its design, to how the SDK keeps Tapp
