@@ -58,7 +58,7 @@ so the whole JSON facade is present in every build; a call belonging to a framew
 | App target deployment | **iOS 15.0** or later — the floor for *linking* the SDK |
 | Runtime | **iOS 17.2** or later — the floor for the SDK *doing anything* (see below) |
 | Widget / Live Activity extension target | **iOS 17.2** or later — this one is a build requirement, not a runtime one |
-| Xcode | 16.4 or later |
+| Xcode | 26 or later |
 | Swift | 6 (the binary is built with library evolution, so older Swift language modes can consume it) |
 
 **The two iOS numbers are deliberately different.** A framework whose minimum is 17.2 cannot be linked by
@@ -216,6 +216,16 @@ try TappWidgets.moveToEntry(widgetID: "wheel-1", entryID: "screen_2")   // jump 
 all of them. `TappWidgets.moveToEntry(widgetID:entryID:)` is the opposite kind of statement, so it names one widget and touches only
 that one. `entryID` is the screen's `id` from your server-side configuration; its casing is ignored.
 
+**Showing a layer.** A Layer Switcher is a component that holds several layers and shows one at a time. Call
+`showLayer` when something in your app changes which one is right, such as skipping a wait:
+
+```swift
+try TappWidgets.showLayer(widgetID: "wheel-1", entryID: "screen_1", layerID: "cooldown")
+```
+
+The casing of `layerID` matters. A countdown in the layer you show starts from its full duration; one in the layer
+you hide stops. The change survives app restarts, and new versions of the screen that still have that layer.
+
 **Editing content the back office marked editable.** A screen's designer marks a node `"editable": true`,
 and only then do these rewrite it. The edit lands in the stored screen, so it survives app restarts and
 cache refreshes, and is replaced when the server publishes a new version of that screen — server content
@@ -228,8 +238,9 @@ try TappWidgets.setText(widgetID: "wheel-1", entryID: "screen_1",
                        nodeID: "title", text: "3 spins left!")
 ```
 
-Setting a duration also **restarts the countdown from now**. `nodeID` is the `id` your document gives the
-node, and unlike `entryID` its casing matters.
+Setting a duration also **restarts the countdown from now**. The new duration stays for its next runs,
+until that screen is published again. `nodeID` is the `id` your document gives the node, and unlike `entryID` its
+casing matters.
 
 **Letting the server edit the widget.** The same two edits can come from the Tapp server instead of your
 code, on a cadence the campaign sets. Your app stores the key/value parameters the server should decide on —
@@ -251,11 +262,11 @@ catalog; a campaign without one never asks. A change of parameters asks on the w
 first ask after you store them is immediate. Storing the same map again does nothing and answers `false`.
 Nothing is sent from the app process, and the call never touches the network.
 
-**Reading the five `Bool`s.** Every call above returns whether anything actually happened, and `false` is
+**Reading the six `Bool`s.** Every call above returns whether anything actually happened, and `false` is
 never an error: the campaign names a single screen, the widget was already on the screen you asked for,
-nothing has been fetched yet, the node is not marked editable, or the parameters were already stored. There
-is nothing to undo and nothing to report. An id naming a widget, screen, or node that does not exist
-**throws** instead — a typo answering `false` forever would read as "already there" and never get diagnosed.
+nothing has been fetched yet, the node or Layer Switcher is not marked editable, or the parameters were already
+stored. There is nothing to undo and nothing to report. An id naming a widget, screen, node, or layer that does not
+exist **throws** instead — a typo answering `false` forever would read as "already there" and never get diagnosed.
 
 ### The claim flow
 
@@ -402,6 +413,7 @@ names the failure as well as describing it.
 | `TappLiveActivities.active()` | Every Tapp card the system reports, as `[TappLiveActivityInfo]`. |
 | `TappWidgets.showNextEntry()` | Advance every declared widget to its next screen. |
 | `TappWidgets.moveToEntry(widgetID:entryID:)` | Move one widget straight to a named screen. |
+| `TappWidgets.showLayer(widgetID:entryID:layerID:)` | Show one layer of a Layer Switcher. `true` also when it is already shown. |
 | `TappWidgets.setCountdownDuration(widgetID:entryID:nodeID:seconds:)` | Set an editable countdown and restart it from now. |
 | `TappWidgets.setText(widgetID:entryID:nodeID:text:)` | Set an editable component's text. |
 | `TappWidgets.setRemoteUpdateParameters(widgetID:parameters:)` | Store the key/value parameters the widget sends the server when it asks for remote edits. `false` when the same map was already stored. |
